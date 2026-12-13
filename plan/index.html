@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi plan de vacaciones</title>
+<meta name="claude:search" content="Panel personal para organizar el día: tareas de hoy con recordatorios, un tema nuevo para aprender cada día con enlaces a videos, registro de dinero, seguimiento de peso, agua y pasos, y hábitos con racha de 30 días. Estilo oscuro con acento naranja, parecido a un planner o tracker de rutina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f4f6,#0e0f12);--card:light-dark(#ffffff,#1c1f26);--card2:light-dark(#ececf0,#23262f);
+--line:light-dark(#dcdde3,#2a2e37);--ink:light-dark(#121318,#f2f3f5);--muted:light-dark(#5b606c,#a3a8b4);
+--acc:#ff5a1f;--acc2:light-dark(#d9420c,#ff7a45);--ok:light-dark(#1d8a4e,#3ecf7e);--bad:light-dark(#c62f2f,#ff6b6b);
+--c1:#ff5a1f;--c2:light-dark(#2563eb,#5b9dff);--c3:light-dark(#1d8a4e,#3ecf7e);--c4:light-dark(#a855f7,#c18cff);--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:22px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;background:var(--card2);font-weight:600}
+button.p{background:var(--acc);color:#fff}button.p:hover{background:var(--acc2)}
+button.g{background:transparent;border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+a{color:var(--acc2)}
+.top{background:var(--acc);color:#fff}
+.top .in{max-width:1240px;margin:auto;padding:22px 20px 0}
+.top p{margin:6px 0 16px;opacity:.92}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:12px 16px;border-radius:12px 12px 0 0;opacity:.85}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1240px;margin:auto;padding:20px 16px 60px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g2{display:grid;gap:16px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+@media(max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.muted{color:var(--muted)}.small{font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 120px}.row>button{flex:0 0 auto}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:var(--r);padding:22px;margin-bottom:16px}
+.hero .big{font-family:"Barlow Condensed",sans-serif;font-size:clamp(28px,5vw,42px);font-weight:700;line-height:1.05}
+.ring{width:110px;height:110px}
+.ring circle{fill:none;stroke-width:10}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:16px}
+.week button{display:flex;flex-direction:column;align-items:center;padding:8px 0;min-height:64px;background:var(--card);border:1px solid var(--line)}
+.week button b{font-size:20px;font-family:"Barlow Condensed",sans-serif}
+.week button small{font-size:13px;color:var(--muted)}
+.week button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.week button[aria-pressed=true] small{color:inherit}
+.week button.today b{color:var(--acc)}
+.cats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-bottom:16px}
+.bar{height:8px;background:var(--card2);border-radius:9px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border:0}
+.chk{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:2px solid var(--line);background:transparent;flex:none;display:grid;place-items:center}
+.chk[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.chk svg{width:16px;height:16px}
+li .tx{flex:1}
+li.done .tx b{text-decoration:line-through;color:var(--muted)}
+.tag{font-family:Inter,sans-serif;font-weight:600;font-size:13px;padding:2px 8px;border-radius:20px;background:var(--card2);color:var(--muted);white-space:nowrap}
+.x{min-height:36px;width:36px;padding:0;background:transparent;color:var(--muted);font-size:20px}
+.x:hover{color:var(--bad)}
+.mini{min-height:36px;padding:0 10px;font-size:14px;background:var(--card2)}
+.stat{font-family:"Barlow Condensed",sans-serif;font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.topic{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:26px;display:grid;gap:14px}
+.topic .muted{color:inherit;opacity:.7}
+.topic h1{font-size:clamp(36px,7vw,60px)}
+.topic a.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;min-height:44px}
+.topic a.btn2{background:transparent;border:1px solid currentColor;color:inherit}
+.topic ol{margin:0;padding-left:20px}
+.hab{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dots{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px}
+.dots i{aspect-ratio:1;border-radius:3px;background:var(--card2)}
+.dots i.on{background:var(--acc)}
+@media(max-width:600px){.hab{grid-template-columns:minmax(0,1fr) auto}.dots{grid-column:1/-1;order:3}}
+.water{display:flex;gap:6px;flex-wrap:wrap}
+.water button{width:40px;height:50px;min-height:44px;padding:0;border-radius:6px 6px 12px 12px;background:var(--card2);border:2px solid var(--line)}
+.water button.on{background:var(--c2);border-color:var(--c2)}
+svg.chart{width:100%;height:220px;display:block}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:9;max-width:calc(100% - 32px);box-shadow:0 8px 30px #0006}
+.toast[hidden]{display:none}
+.toast button{min-height:36px;background:var(--acc);color:#fff}
+.conn{display:grid;gap:6px}
+.conn .st{font-size:14px;font-weight:600}
+.sample{font-size:13px;color:var(--muted);margin-top:8px}
+.ev{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.ev:last-child{border:0}
+.ev b{min-width:52px;color:var(--acc2)}
+[hidden]{display:none!important}
+@media(max-width:600px){.hero{gap:14px;padding:16px}.ring{width:76px;height:76px}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cats .card{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>Mi plan de vacaciones</h1>
+  <p id="sub">Dinero, salud, mente y orden: un día a la vez.</p>
+  <nav id="nav">
+    <a href="#hoy">Hoy</a><a href="#aprender">Aprender</a><a href="#dinero">Dinero</a><a href="#peso">Peso y salud</a><a href="#habitos">Hábitos</a><a href="#conectar">Conectar apps</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOY -->
+<section id="v-hoy">
+  <div class="hero">
+    <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="var(--card2)"/><circle id="ringv" cx="60" cy="60" r="50" stroke="var(--acc)" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314" stroke-dashoffset="314"/><text id="ringt" x="60" y="68" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor" font-family="Barlow Condensed">0%</text></svg>
+    <div>
+      <div class="muted small" id="remLabel">Recordatorio de hoy</div>
+      <div class="big" id="remBig">Cargando…</div>
+      <div class="muted" id="remSub"></div>
+    </div>
+  </div>
+  <div class="week" id="week"></div>
+  <div class="cats" id="cats"></div>
+  <div class="g2">
+    <div class="card">
+      <h3><span id="dayTitle">Tareas de hoy</span><span class="tag" id="dayCount"></span></h3>
+      <ul class="list" id="tasks"></ul>
+      <form id="fTask" class="row" style="margin-top:12px">
+        <input id="tText" placeholder="Nueva tarea, por ejemplo: llamar a un cliente" required aria-label="Tarea">
+        <input id="tTime" type="time" aria-label="Hora" style="flex:0 1 120px">
+        <select id="tCat" aria-label="Categoría" style="flex:0 1 130px"><option value="dinero">Dinero</option><option value="salud">Salud</option><option value="mente">Mente</option><option value="orden">Orden</option></select>
+        <label class="row small" style="flex:0 0 auto;gap:6px"><input id="tDaily" type="checkbox" style="width:22px;min-height:22px"> Todos los días</label>
+        <button class="p">Agregar</button>
+      </form>
+    </div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="card" id="todayTopic"></div>
+      <div class="card">
+        <h3>Tu Google Calendar hoy</h3>
+        <div id="cal" class="small muted">Conectando con Google Calendar…</div>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="card"><div class="muted small">Dinero</div><div class="stat" id="miniMoney">$0</div></div>
+        <div class="card"><div class="muted small">Peso</div><div class="stat" id="miniKg">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APRENDER -->
+<section id="v-aprender" hidden>
+  <div class="topic" id="topicBig"></div>
+  <div class="g2" style="margin-top:16px">
+    <div class="card">
+      <h3>Lo que aprendí hoy</h3>
+      <p class="muted small">Escríbelo con tus palabras: explicarlo es lo que hace que se te quede.</p>
+      <textarea id="note" aria-label="Notas del tema"></textarea>
+      <div class="row" style="margin-top:10px"><button class="p" id="saveNote">Guardar y marcar como aprendido</button></div>
+    </div>
+    <div class="card">
+      <h3>Temas que ya viste <span class="tag" id="learnCount"></span></h3>
+      <ul class="list" id="learned"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- DINERO -->
+<section id="v-dinero" hidden>
+  <div class="grid" style="margin-bottom:16px">
+    <div class="card"><div class="muted small">Dinero que tengo</div><div class="stat" id="mBal">$0</div><div class="small muted" id="mBalSub"></div></div>
+    <div class="card"><div class="muted small">Entró este mes</div><div class="stat pos" id="mIn">$0</div></div>
+    <div class="card"><div class="muted small">Salió este mes</div><div class="stat neg" id="mOut">$0</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <h3>Movimientos</h3>
+      <form id="fMoney" class="row">
+        <select id="mType" aria-label="Tipo" style="flex:0 1 130px"><option value="in">Ingreso</option><option value="out">Gasto</option></select>
+        <input id="mAmt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Cantidad" required aria-label="Cantidad" style="flex:0 1 130px">
+        <select id="mCat" aria-label="Categoría"></select>
+        <input id="mNote" placeholder="Nota (opcional)" aria-label="Nota">
+        <button class="p">Guardar</button>
+      </form>
+      <ul class="list" id="mList" style="margin-top:10px"></ul>
+    </div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="card">
+        <h3>Meta de ahorro</h3>
+        <div class="row"><input id="gName" placeholder="¿Para qué ahorras?" aria-label="Meta"><input id="gAmt" type="number" min="0" inputmode="decimal" placeholder="Cantidad meta" aria-label="Cantidad meta" style="flex:0 1 140px"></div>
+        <div class="bar" style="height:14px;margin-top:14px"><i id="gBar" style="width:0"></i></div>
+        <div class="small muted" id="gTxt"></div>
+      </div>
+      <div class="card">
+        <h3>¿En qué se va mi dinero? <span class="tag">este mes</span></h3>
+        <div id="mCats" class="small"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PESO -->
+<section id="v-peso" hidden>
+  <div class="grid" style="margin-bottom:16px">
+    <div class="card"><div class="muted small">Peso actual</div><div class="stat" id="kNow">—</div><div class="small muted" id="kDelta"></div></div>
+    <div class="card"><div class="muted small">Meta</div><div class="stat" id="kGoal">—</div><div class="bar"><i id="kBar" style="width:0"></i></div><div class="small muted" id="kLeft"></div></div>
+    <div class="card"><div class="muted small">Pasos hoy</div><div class="stat" id="sNow">0</div><div class="bar"><i id="sBar" style="width:0;background:var(--c3)"></i></div><div class="small muted">Meta: 8,000</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <h3>Mi peso</h3>
+      <svg class="chart" id="kChart" role="img" aria-label="Gráfica de peso"></svg>
+      <form id="fKg" class="row" style="margin-top:12px">
+        <input id="kVal" type="number" step="0.1" min="20" inputmode="decimal" placeholder="Peso de hoy (kg)" required aria-label="Peso de hoy">
+        <input id="kGoalIn" type="number" step="0.1" min="20" inputmode="decimal" placeholder="Meta (kg)" aria-label="Meta en kg" style="flex:0 1 130px">
+        <button class="p">Registrar</button>
+      </form>
+      <p class="small muted">Pésate a la misma hora, en ayunas, 1 o 2 veces por semana. Bajar 0.5 a 1 kg por semana es un ritmo sano.</p>
+    </div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="card">
+        <h3>Agua hoy <span class="tag" id="wTxt">0 de 8 vasos</span></h3>
+        <div class="water" id="water"></div>
+      </div>
+      <div class="card">
+        <h3>Pasos de hoy</h3>
+        <form id="fSteps" class="row"><input id="sVal" type="number" min="0" inputmode="numeric" placeholder="Pasos (de tu celular)" aria-label="Pasos"><button class="p">Guardar</button></form>
+      </div>
+      <div class="card">
+        <h3>Reglas simples</h3>
+        <ul class="list small">
+          <li>Proteína en cada comida: huevo, pollo, atún, frijoles o yogur.</li>
+          <li>Media porción de verdura en el plato.</li>
+          <li>Agua en lugar de refresco y jugos.</li>
+          <li>Fuerza 3 veces por semana: sentadillas, lagartijas, plancha.</li>
+          <li>Dormir 7 a 8 horas.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HABITOS -->
+<section id="v-habitos" hidden>
+  <div class="card">
+    <h3>Reto de 30 días <span class="tag" id="hTxt"></span></h3>
+    <p class="muted small">Toca un hábito para marcarlo hoy. Cada cuadro es uno de los últimos 30 días.</p>
+    <div id="habits"></div>
+    <form id="fHab" class="row" style="margin-top:12px"><input id="hName" placeholder="Nuevo hábito" required aria-label="Nuevo hábito"><button class="p">Agregar</button></form>
+  </div>
+</section>
+
+<!-- CONECTAR -->
+<section id="v-conectar" hidden>
+  <div class="grid" id="apps"></div>
+</section>
+</main>
+
+<div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>Deshacer</button></div>
+
+<script type="application/json" id="st">null</script>
+<script>
+{
+const TPL='<!DOCTYPE html>\n'+document.documentElement.outerHTML.replace(/<html[^>]*>/,'<html lang="es">');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const TODAY=key(new Date());
+const uid=()=>Math.random().toString(36).slice(2,9);
+const fmt=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:0,maximumFractionDigits:2});
+const DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const CATS={dinero:['Dinero','var(--c1)'],salud:['Salud','var(--c3)'],mente:['Mente','var(--c2)'],orden:['Orden','var(--c4)']};
+const MCATS={in:['Venta','Trabajo','Regalo','Otro'],out:['Comida','Transporte','Diversión','Ropa','Suscripciones','Escuela','Negocio','Otro']};
+const CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8.5l3 3 7-7"/></svg>';
+
+/* Temas: uno por día */
+const TOPICS=[
+['Interés compuesto','Dinero','Por qué ahorrar poco desde joven vale más que ahorrar mucho después.',['¿Qué diferencia hay entre interés simple y compuesto?','¿Cuánto tendrías en 10 años si ahorras 500 al mes al 10% anual?'],'interés compuesto explicado fácil'],
+['Cómo funciona el cerebro al aprender','Mente','Qué pasa cuando estudias y por qué repetir en días distintos funciona mejor.',['¿Qué es la repetición espaciada?','¿Por qué dormir ayuda a recordar?'],'cómo aprende el cerebro neuroplasticidad explicado'],
+['Déficit calórico','Salud','La idea básica detrás de bajar de peso sin dietas raras.',['¿Qué son las calorías de mantenimiento?','¿Por qué la proteína ayuda a no tener hambre?'],'déficit calórico explicado para principiantes'],
+['Cómo hacer una página web','Habilidad','HTML, CSS y cómo se publica un sitio en internet.',['¿Qué hace el HTML y qué hace el CSS?','¿Qué es un dominio y qué es un hosting?'],'cómo funciona una página web html css para principiantes'],
+['Oferta y demanda','Dinero','Por qué los precios suben y bajan.',['¿Qué pasa con el precio si todos quieren algo escaso?','Piensa un ejemplo en tu ciudad.'],'oferta y demanda explicado fácil'],
+['Hábitos atómicos','Mente','Cómo pequeños cambios diarios se vuelven grandes resultados.',['¿Cuáles son las 4 leyes del cambio de conducta?','¿Qué hábito pequeño puedes empezar hoy?'],'hábitos atómicos resumen'],
+['El sueño','Salud','Qué pasa en tu cuerpo mientras duermes y cuánto necesitas.',['¿Qué son las fases del sueño?','¿Qué efecto tiene la pantalla antes de dormir?'],'qué pasa cuando dormimos fases del sueño'],
+['Inflación','Dinero','Por qué el dinero guardado bajo el colchón pierde valor.',['¿Qué mide la inflación?','¿Cómo te protege invertir contra la inflación?'],'qué es la inflación explicado fácil'],
+['Inteligencia artificial','Tecnología','Qué es, cómo aprende una máquina y cómo usarla para trabajar mejor.',['¿Qué es un modelo de lenguaje?','¿En qué tarea tuya te podría ayudar la IA?'],'inteligencia artificial explicada para principiantes'],
+['Ventas y persuasión','Dinero','Cómo ofrecer algo sin sentirte incómodo.',['¿Qué problema resuelve lo que vendes?','¿Qué es una propuesta de valor?'],'cómo vender técnicas de ventas para principiantes'],
+['Método Pomodoro','Orden','Trabajar 25 minutos con foco total y descansar 5.',['¿Por qué los descansos cortos ayudan a concentrarse?','Haz un pomodoro hoy con tu tarea más importante.'],'técnica pomodoro cómo usarla'],
+['Músculos y metabolismo','Salud','Por qué hacer fuerza ayuda a quemar más aunque estés en reposo.',['¿Qué es el metabolismo basal?','¿Cuántos días a la semana conviene entrenar fuerza?'],'entrenamiento de fuerza para principiantes en casa'],
+['Presupuesto 50/30/20','Dinero','Una regla fácil para repartir el dinero que ganas.',['¿Qué va en el 50, el 30 y el 20?','Aplica la regla a tu dinero de este mes.'],'regla 50 30 20 presupuesto'],
+['Pensamiento crítico','Mente','Cómo no creerte todo lo que ves en redes.',['¿Qué es un sesgo de confirmación?','¿Cómo revisas si una noticia es real?'],'pensamiento crítico explicado sesgos cognitivos'],
+['Excel o Google Sheets básico','Habilidad','Fórmulas que sirven para la escuela, el trabajo y tu dinero.',['¿Qué hace SUMA y PROMEDIO?','Haz una tabla de tus gastos de la semana.'],'google sheets básico tutorial principiantes'],
+['Cómo funciona internet','Tecnología','Qué viaja por los cables cuando abres una página.',['¿Qué es una dirección IP?','¿Qué hace un servidor?'],'cómo funciona internet explicado'],
+['Emprender con poco dinero','Dinero','Cómo validar una idea antes de gastar.',['¿Qué es un producto mínimo viable?','¿Cómo consigues tu primer cliente?'],'cómo emprender con poco dinero ideas'],
+['Azúcar y antojos','Salud','Por qué el azúcar da más hambre y cómo bajarle.',['¿Qué es un pico de glucosa?','¿Qué cambiarías en tu desayuno?'],'qué le hace el azúcar a tu cuerpo'],
+['Hablar en público','Habilidad','Cómo explicar algo con seguridad.',['¿Cómo se estructura una buena presentación?','Explica el tema de ayer en 1 minuto en voz alta.'],'cómo hablar en público consejos'],
+['La Segunda Guerra Mundial en 10 minutos','Historia','Las causas, los bandos y cómo cambió el mundo.',['¿Por qué empezó?','¿Qué organizaciones nacieron después?'],'segunda guerra mundial resumen'],
+['Inglés: los 100 verbos más usados','Habilidad','La base para entender la mayoría de conversaciones.',['Escribe 10 verbos que no conocías.','Haz 5 oraciones con ellos.'],'100 verbos más usados en inglés'],
+['Invertir: acciones y ETFs','Dinero','Qué es comprar una parte de una empresa.',['¿Qué es un ETF?','¿Por qué diversificar baja el riesgo?'],'qué son las acciones y los etf explicado'],
+['Estoicismo','Mente','Una filosofía antigua para no estresarte por lo que no controlas.',['¿Qué es la dicotomía del control?','¿Qué te preocupa hoy que no depende de ti?'],'estoicismo explicado para principiantes'],
+['Cómo leer etiquetas de comida','Salud','Porciones, calorías, proteína y azúcares añadidos.',['¿Qué es una porción?','Revisa la etiqueta de algo que comas hoy.'],'cómo leer etiquetas nutricionales'],
+['Marketing en redes sociales','Dinero','Cómo atraer clientes con contenido.',['¿Qué es tu cliente ideal?','Piensa 3 ideas de publicaciones.'],'marketing en redes sociales para principiantes'],
+['El sistema solar','Ciencia','Los planetas y las escalas del universo.',['¿Por qué Plutón ya no es planeta?','¿Qué tan lejos está el Sol?'],'el sistema solar explicado escala'],
+['Orden con el método KonMari','Orden','Ordenar por categorías y quedarte con lo que usas.',['¿Qué categoría ordenarías primero?','Ordena un cajón hoy.'],'método konmari explicado'],
+['Programación con Python','Tecnología','Tu primer programa y para qué sirve programar.',['¿Qué es una variable?','¿Qué es un ciclo (loop)?'],'python para principiantes desde cero'],
+['Deudas y tarjetas de crédito','Dinero','Cómo usar crédito sin que te coma.',['¿Qué es el CAT o tasa de interés anual?','¿Por qué pagar solo el mínimo es caro?'],'cómo funciona una tarjeta de crédito explicado'],
+['Dopamina y motivación','Mente','Por qué el celular te engancha y cómo recuperar el foco.',['¿Qué es la dopamina?','¿Qué app te quita más tiempo?'],'dopamina y motivación explicado'],
+['Diseño gráfico básico','Habilidad','Contraste, alineación y tipografía para que todo se vea pro.',['¿Qué son los 4 principios del diseño?','Mejora una publicación con ellos.'],'principios básicos de diseño gráfico'],
+['Cómo funciona el corazón','Ciencia','El motor del cuerpo y por qué el cardio lo fortalece.',['¿Qué es la frecuencia cardiaca en reposo?','¿Cuál es la tuya?'],'cómo funciona el corazón explicado'],
+['Negociar','Dinero','Pedir mejor precio o mejor pago sin pelear.',['¿Qué es tu BATNA o plan B?','Practica pedir un descuento.'],'cómo negociar técnicas básicas'],
+['Gestión del tiempo: matriz de Eisenhower','Orden','Separar lo urgente de lo importante.',['¿Qué tareas son importantes pero no urgentes?','Acomoda tus tareas de mañana.'],'matriz de eisenhower explicada'],
+['La Revolución Industrial','Historia','Cómo las máquinas cambiaron el trabajo para siempre.',['¿Qué inventos la iniciaron?','¿Se parece a lo que hace hoy la IA?'],'revolución industrial resumen'],
+['Ciberseguridad personal','Tecnología','Contraseñas, estafas y cómo proteger tus cuentas.',['¿Qué es la verificación en dos pasos?','Actívala en tu correo hoy.'],'ciberseguridad básica proteger cuentas']
+];
+
+/* Estado */
+const DEF={v:1,savedAt:0,
+ tasks:[
+  {id:'a1',text:'Caminar 30 minutos',time:'08:00',cat:'salud',daily:true},
+  {id:'a2',text:'Leer 20 páginas',time:'10:00',cat:'mente',daily:true},
+  {id:'a3',text:'1 hora en mi proyecto de dinero',time:'12:00',cat:'dinero',daily:true},
+  {id:'a4',text:'Aprender el tema del día',time:'17:00',cat:'mente',daily:true},
+  {id:'a5',text:'Ordenar mi cuarto 10 minutos',time:'19:00',cat:'orden',daily:true},
+  {id:'a6',text:'Planear el día de mañana',time:'21:30',cat:'orden',daily:true}],
+ done:{},habits:[{id:'h1',name:'8,000 pasos'},{id:'h2',name:'Leer 20 páginas'},{id:'h3',name:'Sin refresco'},{id:'h4',name:'Trabajar en mi proyecto'},{id:'h5',name:'Dormir antes de las 12'}],
+ hlog:{},money:{tx:[],goal:{name:'',amt:0}},kg:{log:[],goal:0},water:{},steps:{},learn:{},skip:{}};
+let S;
+try{S=JSON.parse($('#st').textContent)}catch(e){S=null}
+try{const L=JSON.parse(localStorage.getItem('plan-v1')||'null');if(L&&(!S||L.savedAt>S.savedAt))S=L}catch(e){}
+S=Object.assign(structuredClone(DEF),S||{});
+
+let art=null,timer=0,dirty=false;
+function save(){
+  S.savedAt=Date.now();
+  try{localStorage.setItem('plan-v1',JSON.stringify(S))}catch(e){}
+  dirty=true;clearTimeout(timer);timer=setTimeout(push,2500);
+}
+async function push(){
+  if(!art||!dirty)return;
+  const a=document.activeElement;
+  if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.value){timer=setTimeout(push,2500);return}
+  dirty=false;
+  const json=JSON.stringify(S).replace(/</g,'\\u003c');
+  const html=TPL.replace(/(<script type="application\/json" id="st">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+  try{await art.publish(html)}catch(e){if(!/conflict/i.test(String(e&&(e.code||e.message))))dirty=true}
+}
+Promise.resolve(window.claude?.use?.('artifact')).then(a=>{art=a;if(dirty)push()}).catch(()=>{});
+
+/* Toast con deshacer */
+let undoFn=null,tt=0;
+function toast(msg,undo){
+  $('#toastT').textContent=msg;undoFn=undo||null;$('#toastB').hidden=!undo;$('#toast').hidden=false;
+  clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,5000);
+}
+$('#toastB').onclick=()=>{if(undoFn){undoFn();save();renderAll()}$('#toast').hidden=true};
+
+/* Tareas */
+let sel=TODAY;
+const tasksFor=d=>S.tasks.filter(t=>t.daily||t.date===d).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+const isDone=(d,id)=>(S.done[d]||[]).includes(id);
+function toggleDone(d,id){const a=S.done[d]=S.done[d]||[];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();renderHoy()}
+
+function renderHoy(){
+  const now=new Date(),base=parse(TODAY);
+  const mon=new Date(base);mon.setDate(base.getDate()-((base.getDay()+6)%7));
+  $('#week').innerHTML=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=key(d);const ts=tasksFor(k);const p=ts.length?Math.round(ts.filter(t=>isDone(k,t.id)).length/ts.length*100):0;
+    return `<button data-d="${k}" aria-pressed="${k===sel}" class="${k===TODAY?'today':''}"><small>${DIAS[d.getDay()]}</small><b>${d.getDate()}</b><small>${p}%</small></button>`}).join('');
+  const ts=tasksFor(sel),dn=ts.filter(t=>isDone(sel,t.id));
+  const sd=parse(sel);
+  $('#dayTitle').textContent=sel===TODAY?'Tareas de hoy':`Tareas del ${DIAS[sd.getDay()].toLowerCase()} ${sd.getDate()}`;
+  $('#dayCount').textContent=`${dn.length} de ${ts.length}`;
+  $('#tasks').innerHTML=ts.map(t=>{const d=isDone(sel,t.id);return `<li class="${d?'done':''}"><button class="chk" data-t="${t.id}" aria-pressed="${d}" aria-label="Hecho: ${esc(t.text)}">${d?CHECK:''}</button>
+    <div class="tx"><b>${esc(t.text)}</b><div class="small muted">${t.time?esc(t.time)+' · ':''}<span style="color:${CATS[t.cat]?.[1]}">${CATS[t.cat]?.[0]||''}</span>${t.daily?' · diario':''}</div></div>
+    ${mcp&&t.time?`<button class="mini" data-rem="${t.id}" title="Crear recordatorio en Google Calendar">Recordarme</button>`:''}
+    <button class="x" data-del="${t.id}" aria-label="Borrar ${esc(t.text)}">×</button></li>`}).join('')||'<li class="muted">No hay tareas. Agrega una abajo.</li>';
+  $('#cats').innerHTML=Object.entries(CATS).map(([c,[n,col]])=>{const a=ts.filter(t=>t.cat===c),b=a.filter(t=>isDone(sel,t.id));const p=a.length?Math.round(b.length/a.length*100):0;
+    return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>${n}</b><span class="stat" style="font-size:26px">${p}%</span></div><div class="bar"><i style="width:${p}%;background:${col}"></i></div><div class="small muted">${b.length} de ${a.length} hechas</div></div>`}).join('');
+  // recordatorio
+  const tt2=tasksFor(TODAY),pend=tt2.filter(t=>!isDone(TODAY,t.id));
+  const p=tt2.length?Math.round((tt2.length-pend.length)/tt2.length*100):0;
+  $('#ringv').setAttribute('stroke-dashoffset',314-314*p/100);$('#ringt').textContent=p+'%';
+  const hm=pad(now.getHours())+':'+pad(now.getMinutes());
+  const late=pend.filter(t=>t.time&&t.time<=hm),next=pend.find(t=>!t.time||t.time>hm)||pend[0];
+  if(!pend.length){$('#remLabel').textContent='Recordatorio de hoy';$('#remBig').textContent='Terminaste todo lo de hoy.';$('#remSub').textContent='Descansa o adelanta algo de mañana.'}
+  else{
+    $('#remLabel').textContent=late.length?`Ya se pasó la hora de ${late.length} tarea${late.length>1?'s':''}`:'Lo que sigue hoy';
+    $('#remBig').textContent=(late[0]||next).text;
+    $('#remSub').textContent=`${(late[0]||next).time?'A las '+(late[0]||next).time+' · ':''}Te faltan ${pend.length} de ${tt2.length}: ${pend.slice(0,4).map(t=>t.text).join(', ')}${pend.length>4?'…':''}`;
+  }
+  const d=new Date();$('#sub').textContent=`${['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}. Te faltan ${pend.length} cosa${pend.length===1?'':'s'} por hacer hoy.`;
+  // mini
+  const tp=topicFor(TODAY);
+  $('#todayTopic').innerHTML=`<div class="muted small">Tema del día · ${esc(tp[1])}</div><h3 style="margin:4px 0">${esc(tp[0])}</h3><p class="small muted" style="margin:0 0 10px">${esc(tp[2])}</p><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a class="mini" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit;border-radius:10px" href="${yt(tp)}" target="_blank" rel="noopener">Ver video sobre el tema</a><a href="#aprender">Abrir tema completo</a></div>`;
+  $('#miniMoney').textContent=fmt(bal());
+  const lk=S.kg.log.at(-1);$('#miniKg').textContent=lk?lk.kg+' kg':'—';
+}
+$('#week').onclick=e=>{const b=e.target.closest('[data-d]');if(b){sel=b.dataset.d;renderHoy()}};
+$('#tasks').onclick=async e=>{
+  const c=e.target.closest('[data-t]');if(c)return toggleDone(sel,c.dataset.t);
+  const x=e.target.closest('[data-del]');
+  if(x){const i=S.tasks.findIndex(t=>t.id===x.dataset.del);const t=S.tasks.splice(i,1)[0];save();renderHoy();toast(`Borraste "${t.text}"`,()=>S.tasks.splice(i,0,t));return}
+  const r=e.target.closest('[data-rem]');if(r)remind(S.tasks.find(t=>t.id===r.dataset.rem),r);
+};
+$('#fTask').onsubmit=e=>{e.preventDefault();const text=$('#tText').value.trim();if(!text)return;
+  S.tasks.push({id:uid(),text,time:$('#tTime').value,cat:$('#tCat').value,daily:$('#tDaily').checked,date:$('#tDaily').checked?undefined:sel});
+  $('#tText').value='';$('#tTime').value='';save();renderHoy()};
+
+/* Aviso en pantalla cuando llega la hora */
+const warned=new Set();
+setInterval(()=>{const n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinutes());
+  for(const t of tasksFor(TODAY))if(t.time===hm&&!isDone(TODAY,t.id)&&!warned.has(t.id)){warned.add(t.id);toast('Es hora de: '+t.text)}
+  if(key(n)!==TODAY)location.reload();renderHoyLight()},30000);
+function renderHoyLight(){if(!$('#v-hoy').hidden&&!document.activeElement?.matches('input,textarea,select'))renderHoy()}
+
+/* Aprender */
+function topicFor(d){const day=Math.floor(parse(d).getTime()/864e5);return TOPICS[((day+(S.skip[d]||0))%TOPICS.length+TOPICS.length)%TOPICS.length]}
+const yt=t=>'https://www.youtube.com/results?search_query='+encodeURIComponent(t[4]);
+const wiki=t=>'https://es.wikipedia.org/w/index.php?search='+encodeURIComponent(t[0]);
+function renderLearn(){
+  const t=topicFor(TODAY),done=S.learn[TODAY];
+  $('#topicBig').innerHTML=`<div class="muted">Tema de hoy · ${esc(t[1])}${done?' · ya lo aprendiste':''}</div><h1>${esc(t[0])}</h1><p style="margin:0;font-size:18px">${esc(t[2])}</p>
+   <div><b>Investiga con estas preguntas</b><ol>${t[3].map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>
+   <div class="row" style="gap:10px"><a class="btn" style="flex:0 0 auto" href="${yt(t)}" target="_blank" rel="noopener">Ver videos en YouTube que lo explican</a><a class="btn btn2" style="flex:0 0 auto" href="${wiki(t)}" target="_blank" rel="noopener">Leer en Wikipedia</a><button class="g" id="skip" style="color:inherit;border-color:currentColor">Dame otro tema</button></div>
+   <div class="small muted">Busca el video que dure entre 5 y 15 minutos; mejor si es de un canal educativo.</div>`;
+  $('#skip').onclick=()=>{S.skip[TODAY]=(S.skip[TODAY]||0)+1;save();renderLearn();renderHoy()};
+  if(document.activeElement!==$('#note'))$('#note').value=done?.note||'';
+  const ent=Object.entries(S.learn).sort((a,b)=>b[0].localeCompare(a[0]));
+  $('#learnCount').textContent=ent.length;
+  $('#learned').innerHTML=ent.map(([d,v])=>`<li><div class="tx"><b>${esc(v.t)}</b><div class="small muted">${esc(d)}${v.note?' · '+esc(v.note.slice(0,90)):''}</div></div></li>`).join('')||'<li class="muted small">Aquí se juntan los temas que vayas aprendiendo.</li>';
+}
+$('#saveNote').onclick=()=>{const t=topicFor(TODAY);S.learn[TODAY]={t:t[0],note:$('#note').value.trim()};
+  const tk=S.tasks.find(x=>x.id==='a4');if(tk&&!isDone(TODAY,'a4'))(S.done[TODAY]=S.done[TODAY]||[]).push('a4');
+  save();renderLearn();renderHoy();toast('Tema guardado. ¡Uno más!')};
+
+/* Dinero */
+const bal=()=>S.money.tx.reduce((s,t)=>s+(t.type==='in'?1:-1)*t.amt,0);
+function fillMcat(){$('#mCat').innerHTML=MCATS[$('#mType').value].map(c=>`<option>${c}</option>`).join('')}
+$('#mType').onchange=fillMcat;fillMcat();
+function renderMoney(){
+  const m=TODAY.slice(0,7),tm=S.money.tx.filter(t=>t.date.startsWith(m));
+  const inn=tm.filter(t=>t.type==='in').reduce((s,t)=>s+t.amt,0),out=tm.filter(t=>t.type==='out').reduce((s,t)=>s+t.amt,0),b=bal();
+  $('#mBal').textContent=fmt(b);$('#mBal').className='stat '+(b<0?'neg':'');
+  $('#mBalSub').textContent=S.money.tx.length?`${S.money.tx.length} movimientos registrados`:'Empieza anotando cuánto dinero tienes hoy como un ingreso.';
+  $('#mIn').textContent=fmt(inn);$('#mOut').textContent=fmt(out);
+  const list=[...S.money.tx].reverse();
+  $('#mList').innerHTML=list.slice(0,40).map(t=>`<li><div class="tx"><b>${esc(t.cat)}</b>${t.note?' · '+esc(t.note):''}<div class="small muted">${esc(t.date)}</div></div><b class="${t.type==='in'?'pos':'neg'}">${t.type==='in'?'+':'−'}${fmt(t.amt)}</b><button class="x" data-mdel="${t.id}" aria-label="Borrar movimiento">×</button></li>`).join('')||'<li class="muted small">Todavía no hay movimientos.</li>';
+  const g=S.money.goal;if(document.activeElement!==$('#gName'))$('#gName').value=g.name||'';if(document.activeElement!==$('#gAmt'))$('#gAmt').value=g.amt||'';
+  const gp=g.amt?Math.max(0,Math.min(100,b/g.amt*100)):0;$('#gBar').style.width=gp+'%';
+  $('#gTxt').textContent=g.amt?`${fmt(Math.max(b,0))} de ${fmt(g.amt)} (${Math.round(gp)}%)${b<g.amt?' · te faltan '+fmt(g.amt-b):' · ¡lo lograste!'}`:'Ponle nombre y cantidad a tu meta.';
+  const by={};tm.filter(t=>t.type==='out').forEach(t=>by[t.cat]=(by[t.cat]||0)+t.amt);
+  const mx=Math.max(1,...Object.values(by));
+  $('#mCats').innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><span>${esc(c)}</span><b>${fmt(v)}</b></div><div class="bar"><i style="width:${v/mx*100}%"></i></div></div>`).join('')||'<span class="muted">Sin gastos este mes.</span>';
+}
+$('#fMoney').onsubmit=e=>{e.preventDefault();const amt=parseFloat($('#mAmt').value);if(!(amt>0))return;
+  S.money.tx.push({id:uid(),date:TODAY,type:$('#mType').value,amt,cat:$('#mCat').value,note:$('#mNote').value.trim()});
+  $('#mAmt').value='';$('#mNote').value='';save();renderMoney();renderHoy()};
+$('#mList').onclick=e=>{const x=e.target.closest('[data-mdel]');if(!x)return;const i=S.money.tx.findIndex(t=>t.id===x.dataset.mdel);const t=S.money.tx.splice(i,1)[0];save();renderMoney();toast('Movimiento borrado',()=>S.money.tx.splice(i,0,t))};
+$('#gName').onchange=()=>{S.money.goal.name=$('#gName').value.trim();save();renderMoney()};
+$('#gAmt').onchange=()=>{S.money.goal.amt=parseFloat($('#gAmt').value)||0;save();renderMoney()};
+
+/* Peso */
+function renderKg(){
+  const L=S.kg.log,last=L.at(-1),first=L[0];
+  $('#kNow').textContent=last?last.kg+' kg':'—';
+  $('#kDelta').textContent=last&&L.length>1?`${(last.kg-first.kg>0?'+':'')+(last.kg-first.kg).toFixed(1)} kg desde ${first.date}`:(last?'Primer registro: '+last.date:'Registra tu peso para empezar.');
+  $('#kGoal').textContent=S.kg.goal?S.kg.goal+' kg':'—';
+  const tot=first&&S.kg.goal?first.kg-S.kg.goal:0,gone=first&&last?first.kg-last.kg:0;
+  const p=tot>0?Math.max(0,Math.min(100,gone/tot*100)):0;$('#kBar').style.width=p+'%';
+  $('#kLeft').textContent=S.kg.goal&&last?(last.kg>S.kg.goal?`Te faltan ${(last.kg-S.kg.goal).toFixed(1)} kg`:'¡Meta alcanzada!'):'Ponle una meta abajo.';
+  const w=S.water[TODAY]||0;$('#wTxt').textContent=`${w} de 8 vasos`;
+  $('#water').innerHTML=[...Array(8)].map((_,i)=>`<button class="${i<w?'on':''}" data-w="${i+1}" aria-label="Vaso ${i+1}"></button>`).join('');
+  const st=S.steps[TODAY]||0;$('#sNow').textContent=st.toLocaleString('es-MX');$('#sBar').style.width=Math.min(100,st/80)+'%';
+  if(S.kg.goal&&document.activeElement!==$('#kGoalIn'))$('#kGoalIn').value=S.kg.goal;
+  drawKg();
+}
+function drawKg(){
+  const svg=$('#kChart'),W=svg.clientWidth||600,H=220,L=S.kg.log;
+  if(L.length<1){svg.innerHTML=`<text x="${W/2}" y="110" text-anchor="middle" fill="var(--muted)" font-size="14">Tu gráfica aparece al registrar tu primer peso</text>`;return}
+  const vals=L.map(x=>x.kg).concat(S.kg.goal?[S.kg.goal]:[]);let lo=Math.min(...vals)-1,hi=Math.max(...vals)+1;
+  const px=i=>40+(L.length<2?(W-60)/2:i*(W-60)/(L.length-1)),py=v=>16+(hi-v)/(hi-lo)*(H-44);
+  let s='';for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3;s+=`<line x1="40" x2="${W-10}" y1="${py(v)}" y2="${py(v)}" stroke="var(--line)"/><text x="34" y="${py(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${v.toFixed(0)}</text>`}
+  if(S.kg.goal)s+=`<line x1="40" x2="${W-10}" y1="${py(S.kg.goal)}" y2="${py(S.kg.goal)}" stroke="var(--c3)" stroke-dasharray="5 5"/><text x="${W-12}" y="${py(S.kg.goal)-6}" text-anchor="end" font-size="12" fill="var(--c3)">meta</text>`;
+  s+=`<polyline fill="none" stroke="var(--acc)" stroke-width="3" points="${L.map((x,i)=>px(i)+','+py(x.kg)).join(' ')}"/>`;
+  s+=L.map((x,i)=>`<circle cx="${px(i)}" cy="${py(x.kg)}" r="4" fill="var(--acc)"><title>${esc(x.date)}: ${x.kg} kg</title></circle>`).join('');
+  s+=`<text x="40" y="${H-6}" font-size="12" fill="var(--muted)">${esc(L[0].date)}</text>`+(L.length>1?`<text x="${W-10}" y="${H-6}" text-anchor="end" font-size="12" fill="var(--muted)">${esc(L.at(-1).date)}</text>`:'');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+const ro=new ResizeObserver(drawKg);ro.observe($('#kChart'));
+$('#fKg').onsubmit=e=>{e.preventDefault();const v=parseFloat($('#kVal').value),g=parseFloat($('#kGoalIn').value);
+  if(v>0){S.kg.log=S.kg.log.filter(x=>x.date!==TODAY);S.kg.log.push({date:TODAY,kg:v});S.kg.log.sort((a,b)=>a.date.localeCompare(b.date))}
+  if(g>0)S.kg.goal=g;$('#kVal').value='';save();renderKg();renderHoy()};
+$('#water').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const n=+b.dataset.w;S.water[TODAY]=(S.water[TODAY]===n?n-1:n);save();renderKg()};
+$('#fSteps').onsubmit=e=>{e.preventDefault();S.steps[TODAY]=parseInt($('#sVal').value)||0;$('#sVal').value='';save();renderKg()};
+
+/* Hábitos */
+function renderHab(){
+  const days=[...Array(30)].map((_,i)=>{const d=parse(TODAY);d.setDate(d.getDate()-29+i);return key(d)});
+  const on=(d,id)=>(S.hlog[d]||[]).includes(id);
+  const done=S.habits.filter(h=>on(TODAY,h.id)).length;$('#hTxt').textContent=`hoy ${done} de ${S.habits.length}`;
+  $('#habits').innerHTML=S.habits.map(h=>{let streak=0;for(let i=29;i>=0;i--){if(on(days[i],h.id))streak++;else if(i<29)break}
+    return `<div class="hab"><button class="g" data-h="${h.id}" aria-pressed="${on(TODAY,h.id)}" style="justify-content:flex-start;text-align:left;${on(TODAY,h.id)?'background:var(--acc);color:#fff;border-color:var(--acc)':''}">${esc(h.name)}</button>
+    <div class="dots" aria-label="Últimos 30 días">${days.map(d=>`<i class="${on(d,h.id)?'on':''}" title="${d}"></i>`).join('')}</div>
+    <div style="display:flex;gap:4px;align-items:center"><span class="tag">${streak} día${streak===1?'':'s'} seguidos</span><button class="x" data-hdel="${h.id}" aria-label="Borrar ${esc(h.name)}">×</button></div></div>`}).join('');
+}
+$('#habits').onclick=e=>{const b=e.target.closest('[data-h]');if(b){const a=S.hlog[TODAY]=S.hlog[TODAY]||[];const i=a.indexOf(b.dataset.h);i<0?a.push(b.dataset.h):a.splice(i,1);save();renderHab();return}
+  const x=e.target.closest('[data-hdel]');if(x){const i=S.habits.findIndex(h=>h.id===x.dataset.hdel);const h=S.habits.splice(i,1)[0];save();renderHab();toast(`Borraste "${h.name}"`,()=>S.habits.splice(i,0,h))}};
+$('#fHab').onsubmit=e=>{e.preventDefault();const n=$('#hName').value.trim();if(!n)return;S.habits.push({id:uid(),name:n});$('#hName').value='';save();renderHab()};
+
+/* Conectar apps */
+let mcp=null,calState='Conectando…';
+const APPS=[
+ ['Google Calendar','Ya funciona aquí: en la pestaña Hoy ves tus eventos y el botón "Recordarme" crea la tarea en tu calendario con aviso 10 minutos antes, así tu celular te avisa.','cal'],
+ ['Claude Duet','App nueva de Anthropic en la que Claude trabaja como agente que te escribe primero: revisa tu correo y tu agenda y te avisa de lo pendiente. Está en vista previa con lista de espera. Si te dan acceso, pídele que revise este plan cada mañana.',null,'https://claude.com/blog/claude-duet'],
+ ['Gmail','Pídele a Claude en el chat que busque correos de clientes o pagos y te diga qué contestar. Útil para tu proyecto de dinero.',null],
+ ['Spotify','Pídele a Claude una playlist para concentrarte o para hacer ejercicio.',null],
+ ['Google Drive','Guarda ahí tus notas, tu portafolio o tus cotizaciones y pídele a Claude que las lea o las ordene.',null],
+ ['Canva','Para hacer publicaciones, logos o tu portafolio cuando vendas algo.',null],
+ ['Pasos del celular','Google Fit, Samsung Health o Salud de iPhone cuentan tus pasos solos; copia el número en Peso y salud.',null]];
+function renderApps(){
+  $('#apps').innerHTML=APPS.map(([n,d,k,u])=>`<div class="card conn"><h3>${n}</h3><div class="st" style="color:${k==='cal'?(mcp?'var(--ok)':'var(--muted)'):'var(--muted)'}">${k==='cal'?esc(calState):'Desde el chat con Claude'}</div><p class="small" style="margin:0">${d}</p>${u?`<a href="${u}" target="_blank" rel="noopener" class="small">Leer más</a>`:''}</div>`).join('');
+}
+async function remind(t,btn){
+  if(!mcp||!t)return;btn.disabled=true;btn.textContent='Creando…';
+  const [h,m]=t.time.split(':').map(Number),end=new Date(2000,0,1,h,m+30);
+  try{
+    await mcp.callTool('Google Calendar','create_event',{summary:t.text,startTime:`${sel}T${t.time}:00`,endTime:`${sel}T${pad(end.getHours())}:${pad(end.getMinutes())}:00`,overrideReminders:[{method:'popup',minutes:10}],description:'Desde Mi plan de vacaciones'});
+    btn.textContent='En tu calendario';toast('Listo: te llegará un aviso 10 minutos antes.');
+  }catch(e){btn.disabled=false;btn.textContent='Recordarme';toast('No se pudo crear el evento: '+(e?.message||e?.code||'error'))}
+}
+function calText(p){
+  let ev=p?.events||p?.items||(Array.isArray(p)?p:null);
+  if(!ev&&typeof p==='string'){try{const j=JSON.parse(p);ev=j.events||j.items}catch(e){}}
+  if(!ev)return null;
+  return ev.map(e=>{const s=e.start?.dateTime||e.start?.date||e.startTime||e.start||'';const tm=/T(\d\d:\d\d)/.exec(s);return{t:tm?tm[1]:'Todo el día',n:e.summary||e.title||'(sin título)'}});
+}
+Promise.resolve(window.claude?.use?.('mcp')).then(m=>{
+  mcp=m;renderHoy();
+  if(!m){calState='No disponible en esta vista';$('#cal').textContent='Abre esta página en claude.ai con Google Calendar conectado para ver tus eventos.';renderApps();return}
+  const d0=parse(TODAY),d1=new Date(d0);d1.setDate(d0.getDate()+1);
+  m.watchTool('Google Calendar','list_events',{startTime:TODAY+'T00:00:00',endTime:key(d1)+'T00:00:00',orderBy:'startTime',pageSize:20},ev=>{
+    if(ev.type==='data'){const list=calText(ev.result?.payload);calState='Conectado';
+      const box=$('#cal');box.textContent='';
+      if(!list){box.textContent='Conectado. No pude leer la lista de eventos.'}
+      else if(!list.length){box.textContent='No tienes eventos hoy en tu calendario.'}
+      else for(const x of list){const r=document.createElement('div');r.className='ev';const b=document.createElement('b');b.textContent=x.t;const s=document.createElement('span');s.textContent=x.n;r.append(b,s);box.append(r)}
+    }else if(ev.type==='error'){calState='Sin permiso o sin conexión';$('#cal').textContent='No se pudo leer tu calendario. Revisa que Google Calendar esté conectado en Claude.'}
+    renderApps();
+  },{refetchInterval:300000});
+}).catch(()=>{$('#cal').textContent='Google Calendar no está disponible aquí.'});
+
+/* Rutas */
+const VIEWS=['hoy','aprender','dinero','peso','habitos','conectar'];
+const R={hoy:renderHoy,aprender:renderLearn,dinero:renderMoney,peso:renderKg,habitos:renderHab,conectar:renderApps};
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';
+  VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  R[v]();}
+function renderAll(){renderHoy();renderLearn();renderMoney();renderKg();renderHab();renderApps()}
+addEventListener('hashchange',route);
+renderAll();route();
+}
+</script>
+</body>
+</html>
